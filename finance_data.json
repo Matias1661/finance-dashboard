@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-29 17:06",
+  "generated_at": "2026-11-30 21:03",
   "movimientos": [
     {
       "fecha": "2026-11-25",
@@ -21548,7 +21548,7 @@
       },
       {
         "mes": "2026-11",
-        "peerberry": 8042.8,
+        "peerberry": 8051.96,
         "myinvestor": 0
       }
     ],
@@ -21665,7 +21665,7 @@
       },
       {
         "mes": "2026-11",
-        "peerberry": 0.85,
+        "peerberry": 0.97,
         "myinvestor": 0
       }
     ],
@@ -21879,11 +21879,11 @@
       },
       {
         "mes": "2026-11",
-        "peerberry": 69.61,
+        "peerberry": 78.77,
         "myinvestor": 0.0,
         "peerberry_aportes": null,
         "myinvestor_aportes": null,
-        "peerberry_capital": 8042.8,
+        "peerberry_capital": 8051.96,
         "myinvestor_capital": null
       }
     ],
@@ -23119,7 +23119,7 @@
     }
   ],
   "deuda_forecast": {
-    "generado": "2026-11-29",
+    "generado": "2026-11-30",
     "objetivo": 30,
     "llegada": "2027-12",
     "meses": [
