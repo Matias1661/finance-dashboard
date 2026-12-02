@@ -95,5 +95,40 @@
         }
       }
     }
+  },
+  {
+    "fecha": "2026-12-02",
+    "llegada": "2034-09",
+    "llegada_anterior": "2027-12",
+    "ratio_mes": 201.5,
+    "cambios": [
+      "Extracto IKEA (05/11/2026): saldo 810,48 €, cuota 100,00 €",
+      "Extracto Visa Classic (01/11/2026): saldo 2.475,34 €, cuota 100,00 €",
+      "Nómina: 2.648,99 € → 551,50 €"
+    ],
+    "insumos": {
+      "nomina": 551.5,
+      "anticipadas": [
+        "CaixaBank - Moto de Guille|2026-10-21|300.00"
+      ],
+      "cuotas_prestamos": {
+        "CaixaBank - Moto de Guille": 277.95,
+        "Sabadell Consumer Finance - VW Golf": 218.12,
+        "MicroBank - SEAT Ibiza": 246.83,
+        "CaixaBank - Talho Argentino": 193.49
+      },
+      "tarjetas": {
+        "IKEA": {
+          "fecha_cargo": "2026-11-05",
+          "cuota": 100.0,
+          "saldo": 810.48
+        },
+        "Visa Classic": {
+          "fecha_cargo": "2026-11-01",
+          "cuota": 100.0,
+          "saldo": 2475.34
+        }
+      }
+    }
   }
 ]
