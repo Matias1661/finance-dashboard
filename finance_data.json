@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 11:55",
+  "generated_at": "2026-12-02 12:01",
   "movimientos": [
     {
       "fecha": "2026-12-01",
@@ -20,20 +20,20 @@
       "concepto": "WWW.AMAZON",
       "monto": -24,
       "categoria": "Compras",
-      "nota": null
+      "nota": "Philips recortadora 9 en 1 MG3946/15 (Black Friday)"
     },
     {
       "fecha": "2026-12-01",
       "concepto": "CARREF ALCOBENDAS",
       "monto": -55.96,
-      "categoria": "Supermercado",
+      "categoria": "Gastos en conjunto",
       "nota": null
     },
     {
       "fecha": "2026-12-01",
       "concepto": "PRES.32334358886",
       "monto": -252.82,
-      "categoria": "Amortización deuda",
+      "categoria": "Guille",
       "nota": null
     },
     {
@@ -61,8 +61,8 @@
       "fecha": "2026-12-01",
       "concepto": "INGRESO CAJERO",
       "monto": 1250,
-      "categoria": "Nomina",
-      "nota": null
+      "categoria": "Club",
+      "nota": "Dinero del club depositado, pendiente de devolver"
     },
     {
       "fecha": "2026-12-01",
@@ -110,8 +110,8 @@
       "fecha": "2026-11-30",
       "concepto": "BIZUM ENVIADO",
       "monto": -150,
-      "categoria": "A revisar",
-      "nota": null
+      "categoria": "Otros",
+      "nota": "Préstamo a Kike, devuelve el viernes 04/12"
     },
     {
       "fecha": "2026-11-30",
@@ -146,7 +146,7 @@
       "concepto": "NOMINA (TRF)",
       "monto": 551.5,
       "categoria": "Nomina",
-      "nota": null
+      "nota": "Pago Segula por semana de trabajo en IVECO (24-27/11)"
     },
     {
       "fecha": "2026-11-26",
@@ -159,8 +159,8 @@
       "fecha": "2026-11-26",
       "concepto": "SELECTA ESPAÑA",
       "monto": -10,
-      "categoria": "Otros",
-      "nota": null
+      "categoria": "Comer afuera",
+      "nota": "Máquina expendedora Selecta (IVECO)"
     },
     {
       "fecha": "2026-11-26",
