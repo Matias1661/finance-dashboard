@@ -1,3 +1,24 @@
+## [2026-12-02] Cuota aplicada de tarjetas revolving en pronósticos y KPI
+
+**Contexto:** desde noviembre 2026 las dos tarjetas tienen cuota mensual elegida de 5 €, inferior a
+la cuota mínima (2,58 % IKEA, 2,22 % Visa Classic), así que el banco cobra la mínima (20,91 € y
+56,44 €). El pronóstico del saldo aplazado (`renderTarjetasChart()`), la proyección del sync
+(`_proyeccion_tarjetas()`) y el KPI "Cuota mensual total" usaban la cuota elegida: el pronóstico
+subía (5 € no cubre los intereses), el sync daba la deuda como impagable y el KPI sumaba 10 € de
+tarjetas en vez de 77,35 €.
+
+**Decisión (confirmada por Matías):**
+- Cuota aplicada = máximo entre la cuota elegida y lo cobrado en el último extracto (amortización +
+  intereses). Funciones `cuotaAplicadaTarjeta()` (`js/charts.js`, usada también por `js/app.js`) y
+  `_cuota_aplicada_tarjeta()` (`scripts/sync_finance_data.py`).
+- Se usa en el pronóstico del gráfico, en la proyección del sync (ratio de endeudamiento e
+  `insumos.tarjetas.cuota`), en el KPI "Cuota mensual total" y en la ficha de cada tarjeta, que pasa
+  a mostrar "Cuota aplicada" y, si difiere, la elegida debajo.
+- Limitación conocida: el banco recalcula la mínima cada mes como % del saldo, así que la cuota real
+  bajará poco a poco y el pronóstico puede quedar algo optimista. Con los datos de noviembre da fin
+  de deuda en 2032-04 (Visa) y 2032-05 (IKEA), en línea con la fecha que informa el banco (abril 2032),
+  que también calcula con la cuota actual fija.
+
 ## [2026-12-02] Aviso de extracto de tarjeta pendiente: por cierre de periodo, también en "Organizar movimientos"
 
 **Contexto:** el 02/12/2026 faltaban en Notion los extractos de noviembre de IKEA (periodo 21/10 al

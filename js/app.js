@@ -1563,7 +1563,7 @@ function renderTarjetasCredito(){
     saldoTotal += saldo;
     sumaPonderadaTAE += saldo * (Number(ultimo.tae) || 0);
     if(saldo > 0.01){
-      totales.cuotas += Number(ultimo.cuota_mensual_elegida) || 0;
+      totales.cuotas += cuotaAplicadaTarjeta(ultimo); // DECISIONS 2026-12-02
       totales.activas += 1;
     }
     interesesAcumulados += periodos.reduce((acc, p) => acc + (Number(p.intereses_periodo) || 0), 0);
@@ -1599,7 +1599,7 @@ function renderTarjetasCredito(){
 
       <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;font-size:12px;color:var(--text-secondary)">
         <div><div>TAE</div><div style="font-family:'DM Mono';font-size:14px;color:var(--text)">${taePct}</div></div>
-        <div><div>Cuota elegida</div><div style="font-family:'DM Mono';font-size:14px;color:var(--text)">${formatEUR(Number(ultimo.cuota_mensual_elegida) || 0)}</div></div>
+        <div><div>Cuota aplicada</div><div style="font-family:'DM Mono';font-size:14px;color:var(--text)">${formatEUR(cuotaAplicadaTarjeta(ultimo))}</div>${cuotaAplicadaTarjeta(ultimo) > (Number(ultimo.cuota_mensual_elegida) || 0) + 0.005 ? `<div style="font-size:11px">elegida ${formatEUR(Number(ultimo.cuota_mensual_elegida) || 0)}</div>` : ''}</div>
         <div><div>Cierre proyectado</div><div style="font-family:'DM Mono';font-size:14px;color:var(--text)">${ultimo.fecha_proyectada_cierre || '—'}</div></div>
       </div>
 

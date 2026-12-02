@@ -1400,6 +1400,16 @@ def _sumar_mes(mes_key, n):
     return f"{y}-{m:02d}"
 
 
+def _cuota_aplicada_tarjeta(t):
+    """Cuota que el banco aplica de verdad: la mayor entre la cuota mensual
+    elegida y lo cobrado en el extracto (amortizacion + intereses). Si la elegida
+    no cubre la cuota minima, el banco cobra la minima. Mismo criterio que
+    cuotaAplicadaTarjeta() de js/charts.js. Ver DECISIONS.md 2026-12-02."""
+    elegida = float(t.get("cuota_mensual_elegida") or 0)
+    cobrada = float(t.get("amortizacion") or 0) + float(t.get("intereses_periodo") or 0)
+    return max(elegida, cobrada)
+
+
 def _proyeccion_tarjetas(tarjetas, max_meses=240):
     """Pago mensual proyectado (amortizacion + intereses) por mes, desde el mes
     siguiente al ultimo extracto de cada tarjeta. Devuelve (dict mes->importe,
@@ -1416,7 +1426,7 @@ def _proyeccion_tarjetas(tarjetas, max_meses=240):
     for t in ultimos.values():
         saldo = float(t.get("aplazado_proximo") or 0)
         tin_m = float(t.get("tin_mensual") or 0) / 100
-        cuota = float(t.get("cuota_mensual_elegida") or 0)
+        cuota = _cuota_aplicada_tarjeta(t)
         mes = t["fecha_cargo"][:7]
         n = 0
         while saldo > 0.01:
@@ -1497,7 +1507,7 @@ def build_debt_forecast(prestamos, tarjetas, nominas, hoy):
             for p in prestamos for a in (p.get("amortizaciones_anticipadas") or [])),
         "cuotas_prestamos": {p.get("nombre"): float(p.get("cuota_mensual") or 0) for p in prestamos},
         "tarjetas": {k: {"fecha_cargo": t["fecha_cargo"],
-                         "cuota": float(t.get("cuota_mensual_elegida") or 0),
+                         "cuota": round(_cuota_aplicada_tarjeta(t), 2),
                          "saldo": float(t.get("aplazado_proximo") or 0)}
                      for k, t in ultimos.items()},
     }

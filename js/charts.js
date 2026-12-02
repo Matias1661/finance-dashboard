@@ -995,10 +995,21 @@ function renderNominaTrend(){
  * real de cada extracto (si una tarjeta no tiene fila en un mes, se mantiene el
  * último saldo conocido). Línea punteada: pronóstico desde el último extracto de
  * cada tarjeta con el mismo modelo que `_proyeccion_tarjetas()` del sync: saldo
- * (`aplazado_proximo`), TIN mensual y cuota mensual elegida del último extracto,
+ * (`aplazado_proximo`), TIN mensual y cuota aplicada (`cuotaAplicadaTarjeta()`) del último extracto,
  * sin compras nuevas ni pagos extraordinarios. Si cambia la cuota elegida, el
  * pronóstico se ajusta con el primer extracto que la refleje. Ver
  * docs/DECISIONS.md [2026-11-02] (pronóstico del saldo aplazado). */
+/* Cuota que el banco aplica de verdad a una tarjeta revolving: la mayor entre
+ * la cuota mensual elegida y lo cobrado en el último extracto (amortización +
+ * intereses). Si la elegida no cubre la cuota mínima (% del saldo), el banco
+ * cobra la mínima; usar la elegida hacía crecer el pronóstico. Mismo criterio
+ * en `_cuota_aplicada_tarjeta()` del sync. Ver docs/DECISIONS.md [2026-12-02]. */
+function cuotaAplicadaTarjeta(t){
+  const elegida = Number(t.cuota_mensual_elegida) || 0;
+  const cobrada = (Number(t.amortizacion) || 0) + (Number(t.intereses_periodo) || 0);
+  return Math.max(elegida, cobrada);
+}
+
 function renderTarjetasChart(){
   const rows = window.FINANCE_STATE?.tarjetasCredito || [];
   const ctx = document.getElementById('chart-tarjetas');
@@ -1047,7 +1058,7 @@ function renderTarjetasChart(){
     // Pronóstico desde el último extracto
     let saldo = Number(ultimo.aplazado_proximo) || 0;
     const tin = (Number(ultimo.tin_mensual) || 0) / 100;
-    const cuota = Number(ultimo.cuota_mensual_elegida) || 0;
+    const cuota = cuotaAplicadaTarjeta(ultimo);
     const proy = {};
     let mesProy = mesUlt;
     let cierre = saldo > 0.01 ? null : mesUlt;

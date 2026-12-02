@@ -1,3 +1,12 @@
+## 2026-12-02 Cuota aplicada de tarjetas revolving
+
+- `js/charts.js`: nueva `cuotaAplicadaTarjeta()` (máximo entre cuota elegida y amortización +
+  intereses del último extracto); el pronóstico del saldo aplazado la usa en vez de la elegida.
+- `js/app.js`: el KPI "Cuota mensual total" suma la cuota aplicada; la ficha de cada tarjeta muestra
+  "Cuota aplicada" y la elegida debajo cuando difiere.
+- `scripts/sync_finance_data.py`: nueva `_cuota_aplicada_tarjeta()` en `_proyeccion_tarjetas()` y en
+  `insumos.tarjetas`. Pedido por Matías. Ver `DECISIONS.md` 2026-12-02.
+
 ## 2026-12-02 Extractos de noviembre y corrección de Visa Classic octubre
 
 - Cargados en Notion IKEA - Noviembre 2026 y Visa Classic - Noviembre 2026 (sin operaciones nuevas).
