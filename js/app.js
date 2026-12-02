@@ -1488,20 +1488,20 @@ function toggleTarjetaOperaciones(id){
 }
 
 /* Estima si falta cargar el extracto más reciente de una tarjeta.
- * Cadencia observada: cada tarjeta recibe un extracto mensual el mismo
- * día del mes (IKEA día 5, Visa Classic día 1 — se infiere del último
- * `fecha_cargo` cargado en vez de hardcodear el día, para no romper si el
- * banco cambia la fecha de facturación). Margen de gracia de 5 días sobre
- * la fecha esperada antes de marcarlo como pendiente, para no generar
- * falsos positivos por demoras normales de procesamiento del banco.
- * Ver docs/DECISIONS.md [2026-09-03].
+ * El extracto está disponible desde el cierre del periodo, así que la fecha
+ * esperada es el próximo cierre: mismo día del mes siguiente al último
+ * `periodo_fin` cargado (IKEA día 20, Visa Classic día 27, inferido de los
+ * datos). Margen de 3 días antes de marcarlo como pendiente. El mes del
+ * mensaje es el del cierre, igual que el nombre del periodo en Notion.
+ * Misma regla en find_pending.py ("Organizar movimientos").
+ * Ver docs/DECISIONS.md [2026-12-02] (reemplaza el criterio de [2026-09-03]).
  */
 function tarjetaExtractoStatus(periodos, hoy){
-  const GRACIA_DIAS = 5;
+  const GRACIA_DIAS = 3;
   const ultimo = periodos[periodos.length - 1];
-  if(!ultimo || !ultimo.fecha_cargo) return null;
-  const cargo = new Date(ultimo.fecha_cargo + 'T00:00:00');
-  const proximoEsperado = new Date(cargo.getFullYear(), cargo.getMonth() + 1, cargo.getDate());
+  if(!ultimo || !ultimo.periodo_fin) return null;
+  const cierre = new Date(ultimo.periodo_fin + 'T00:00:00');
+  const proximoEsperado = new Date(cierre.getFullYear(), cierre.getMonth() + 1, cierre.getDate());
   const limite = new Date(proximoEsperado);
   limite.setDate(limite.getDate() + GRACIA_DIAS);
   return { overdue: hoy > limite, proximoEsperado };

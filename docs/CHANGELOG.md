@@ -1,3 +1,13 @@
+## 2026-12-02 Aviso de extracto de tarjeta faltante
+
+- `js/app.js` (`tarjetaExtractoStatus()`): el KPI "Estado extractos" calcula la fecha esperada desde
+  el último `periodo_fin` (próximo cierre + 3 días) en vez de `fecha_cargo` + 5 días. Con los datos
+  del 02/12 marca pendientes IKEA y Visa Classic de noviembre.
+- `docs/skills/organizar-movimientos/scripts/find_pending.py`: nuevo bloque "EXTRACTOS DE TARJETA
+  FALTANTES" al inicio, con la misma regla y confirmación por cargo de la tarjeta en Movimientos.
+- `docs/skills/organizar-movimientos/SKILL.md`: paso 5, avisar a Matías del extracto faltante antes
+  de las fases. Pedido por Matías. Ver `DECISIONS.md` 2026-12-02.
+
 ## 2026-11-16 — Categoría de la tarjeta IKEA revolving
 
 - Dato corregido en Notion: CAIXABANK PAYMENT -104,75 € (05/11) pasa de Gastos coche a Tarjeta, nota

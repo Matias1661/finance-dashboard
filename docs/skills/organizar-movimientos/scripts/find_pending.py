@@ -8,6 +8,9 @@ del repo finance-dashboard y hace TODO el cruce mecánicamente:
   2. Exclusión de categorías Guille / Inversion / Talho Argentino / Suscripciones
   3. Flag forzado para PAYPAL, UBR*, UBER *, AMAZON, AMZN, WWW.AMAZON (aunque estén en categoría excluida)
   4. Cruce contra TRIP_WINDOWS (con buffer de 3 días) -> marca cuáles caen dentro de un viaje
+  5. Extractos de tarjetas revolving faltantes: próximo cierre de periodo (mismo día del mes
+     siguiente al último periodo_fin) + 3 días ya pasado, con la misma regla que el KPI
+     "Estado extractos" del dashboard. Ver DECISIONS.md 2026-12-02.
 
 Uso:
     python3 find_pending.py --github-token TOKEN
@@ -31,6 +34,15 @@ API = f"https://api.github.com/repos/{REPO}/contents"
 EXCLUDE_CATS = {"Guille", "Inversion", "Talho Argentino", "Suscripciones"}
 FLAG_ALWAYS = ["PAYPAL", "UBR", "UBER ", "AMAZON", "AMZN", "WWW.AMAZON"]
 CARD_BUFFER_DAYS = 3
+
+# Extractos de tarjetas revolving (DECISIONS 2026-12-02)
+EXTRACTO_GRACIA_DIAS = 3
+# Señal de refuerzo: cargo de la tarjeta en Movimientos posterior al último fecha_cargo cargado.
+# (patrón de concepto, categoría requerida o None)
+CARGO_TARJETA = {
+    "Visa Classic": ("T. VISA CLASSIC", None),
+    "IKEA": ("CAIXABANK PAYMENT", "Tarjeta"),  # la financiación de 12,90 va a Departamento
+}
 
 
 def gh_get(path, token=None):
@@ -67,6 +79,52 @@ def get_trip_for_date(fecha, trip_windows):
     return None
 
 
+def add_month(d):
+    """Mismo día del mes siguiente; si no existe (ej. 31), desborda como Date de JS."""
+    y, mth = (d.year + 1, 1) if d.month == 12 else (d.year, d.month + 1)
+    try:
+        return d.replace(year=y, month=mth)
+    except ValueError:
+        return datetime(y, mth, 1) + timedelta(days=d.day - 1)
+
+
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def check_extractos(finance_data, hoy):
+    """Devuelve las tarjetas revolving con extracto faltante (misma regla que el dashboard)."""
+    por_tarjeta = {}
+    for t in finance_data.get("tarjetas_credito", []):
+        por_tarjeta.setdefault(t.get("tarjeta") or "Sin nombre", []).append(t)
+    faltantes = []
+    for nombre, periodos in sorted(por_tarjeta.items()):
+        periodos.sort(key=lambda t: t.get("periodo_inicio") or "")
+        ultimo = periodos[-1]
+        if not ultimo.get("periodo_fin"):
+            continue
+        fin = datetime.strptime(ultimo["periodo_fin"], "%Y-%m-%d")
+        cierre = add_month(fin)
+        if hoy < cierre + timedelta(days=EXTRACTO_GRACIA_DIAS):
+            continue
+        cargos = []
+        patron = CARGO_TARJETA.get(nombre)
+        if patron and ultimo.get("fecha_cargo"):
+            for m in finance_data.get("movimientos", []):
+                if (patron[0] in (m.get("concepto") or "").upper()
+                        and (patron[1] is None or m.get("categoria") == patron[1])
+                        and m["fecha"] > ultimo["fecha_cargo"]):
+                    cargos.append(m)
+        faltantes.append({
+            "tarjeta": nombre,
+            "periodo_inicio": (fin + timedelta(days=1)).strftime("%Y-%m-%d"),
+            "periodo_fin": cierre.strftime("%Y-%m-%d"),
+            "mes": f"{MESES[cierre.month - 1]} {cierre.year}",
+            "cargos": cargos,
+        })
+    return faltantes
+
+
 def make_key(m):
     return f"{m['fecha']}|{m['concepto']}|{float(m['monto'])}"
 
@@ -84,6 +142,19 @@ def main():
     finance_data = json.loads(finance_raw)
     reviewed = set(json.loads(reviewed_raw))
     trip_windows = parse_trip_windows(app_js_raw)
+
+    faltantes = check_extractos(finance_data, datetime.now())
+    if faltantes:
+        print("⚠ EXTRACTOS DE TARJETA FALTANTES (avisar a Matias antes de las fases):")
+        for f in faltantes:
+            print(f"  - {f['tarjeta']}: extracto de {f['mes']} (periodo {f['periodo_inicio']} a "
+                  f"{f['periodo_fin']}). Subirlo a Drive 'Tarjetas de crédito' y correr "
+                  f"'Organizar tarjetas de crédito'.")
+            for c in f["cargos"]:
+                print(f"      confirmado por cargo en Movimientos: {c['fecha']} {c['concepto']} {c['monto']:.2f}")
+        print()
+    else:
+        print("Extractos de tarjetas: al día.\n")
 
     movs = finance_data["movimientos"]
     pending = []

@@ -37,6 +37,15 @@ indica si el movimiento cae dentro de una ventana de `TRIP_WINDOWS` (con el buff
 que usa el propio dashboard para cargos de tarjeta demorados). **Esta es la fase que se había
 olvidado antes** — el script la hace obligatoria porque no depende de la memoria de la sesión.
 
+5. Revisar el bloque "EXTRACTOS DE TARJETA FALTANTES" que el script imprime al inicio. Si
+   aparece alguna tarjeta, avisar a Matias antes de empezar las fases: qué extracto falta
+   (tarjeta, mes y periodo), que lo suba a la carpeta "Tarjetas de crédito" de Drive y que
+   corra "Organizar tarjetas de crédito". La regla es la misma que el KPI "Estado extractos"
+   del dashboard: próximo cierre de periodo (mismo día del mes siguiente al último
+   `periodo_fin`) + 3 días. Si además hay un cargo de la tarjeta en Movimientos posterior al
+   último `fecha_cargo` cargado, el script lo muestra como confirmación. Ver DECISIONS.md
+   2026-12-02.
+
 ## Fases del flujo (en este orden)
 
 1. **PayPal** — cruzar contra Gmail si hay movimientos con concepto PAYPAL.

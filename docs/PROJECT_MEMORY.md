@@ -558,6 +558,8 @@ Schema: Nombre (title), Entidad (rich text), Capital inicial (number, €), Cuot
 
 **Mantenimiento:** no hay sync automático de bancos — actualizar Notion manualmente al recibir un extracto nuevo (skill `organizar-tarjetas-credito`).
 
+**Aviso de extracto faltante:** `tarjetaExtractoStatus()` (KPI "Estado extractos") y `find_pending.py` (skill `organizar-movimientos`) usan la misma regla: próximo cierre de periodo (mismo día del mes siguiente al último `periodo_fin`) + 3 días. `find_pending.py` además confirma con el cargo de la tarjeta en Movimientos. Ver `DECISIONS.md` 2026-12-02.
+
 ### Operaciones individuales — implementado 2026-09-03
 
 **DB Notion "Operaciones Tarjetas de Crédito"** (data source `a7826aab-f105-4096-91f5-27903d97d60c`), relacionada (relation dual) con "Tarjetas de Crédito Revolving" vía la propiedad "Periodo liquidación" / "Operaciones". Schema: Concepto (title), Tarjeta (select: IKEA/Visa Classic), Fecha operación (date), Importe (number), Tipo (select: Compra normal/Fraccionada 0%/Disposición revolving/Otro), Cuotas (rich text), Periodo liquidación (relation), Notas (rich text).

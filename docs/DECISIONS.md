@@ -1,3 +1,23 @@
+## [2026-12-02] Aviso de extracto de tarjeta pendiente: por cierre de periodo, también en "Organizar movimientos"
+
+**Contexto:** el 02/12/2026 faltaban en Notion los extractos de noviembre de IKEA (periodo 21/10 al
+20/11) y Visa Classic (28/10 al 27/11) y el KPI "Estado extractos" seguía en "Al día". La regla del
+2026-09-03 calculaba la fecha esperada desde el último `fecha_cargo` (+1 mes +5 días), así que
+avisaba el 06/12 (Visa) y el 10/12 (IKEA), cuando los extractos están disponibles desde el cierre
+del periodo. Además, "Organizar movimientos" no revisaba si faltaba algún extracto.
+
+**Decisión (confirmada por Matías):**
+- `tarjetaExtractoStatus()` (`js/app.js`): la fecha esperada pasa a ser el próximo cierre de
+  periodo (mismo día del mes siguiente al último `periodo_fin` cargado), con 3 días de margen
+  (Matías no sabe cuánto tardan las apps en publicar el extracto; 3 días acordado). El mes del
+  mensaje es el del cierre, igual que el nombre del periodo en Notion ("IKEA - Noviembre 2026").
+- `find_pending.py` (skill "Organizar movimientos") aplica la misma regla al inicio y muestra un
+  aviso por tarjeta con el periodo faltante. Señal de refuerzo: un cargo de la tarjeta en
+  Movimientos (T. VISA CLASSIC para Visa Classic; CAIXABANK PAYMENT categoría Tarjeta para IKEA,
+  ver 2026-11-16) posterior al último `fecha_cargo` cargado confirma que el extracto ya se emitió.
+- El SKILL.md suma el paso: si falta un extracto, avisar a Matías antes de las fases para que lo
+  suba a Drive y corra "Organizar tarjetas de crédito". Reemplaza el criterio de fecha del 2026-09-03.
+
 ## [2026-11-16] Cargo de la tarjeta IKEA revolving: categoría Tarjeta
 
 **Contexto:** en la revisión de movimientos del 16/11/2026, el cargo CAIXABANK PAYMENT -104,75 € del
