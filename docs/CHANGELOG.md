@@ -1,3 +1,12 @@
+## 2026-12-02 Nómina de referencia: no habituales y paro provisional
+
+- `scripts/sync_finance_data.py` (`build_nominas()`, `_nomina_habitual()`) y `js/charts.js`
+  (`nominaHabitual()`): las entradas de `detalle` marcan `tipo: "paro"` (concepto DESEMPLEO, también
+  en meses con nómina en la DB) y `habitual: false` (Nota "No habitual"). La referencia usa el pago
+  de empleador del mes o, si no hay, el paro.
+- Dato en Notion: NOMINA (TRF) 551,50 € (27/11) con Nota "No habitual. Pago Segula...". Pedido por
+  Matías. Ver `DECISIONS.md` 2026-12-02.
+
 ## 2026-12-02 Cuota aplicada de tarjetas revolving
 
 - `js/charts.js`: nueva `cuotaAplicadaTarjeta()` (máximo entre cuota elegida y amortización +

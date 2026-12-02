@@ -568,17 +568,35 @@ def build_nominas(pages, movimientos=None):
         mes = fecha[:7]
         movimientos_por_mes.setdefault(mes, []).append(mov)
 
+    # Cada entrada de detalle marca si es paro (concepto DESEMPLEO) y si es un
+    # ingreso no habitual (Nota contiene "No habitual"); _nomina_habitual() usa
+    # esas marcas. El paro nunca esta en la DB Nominas, asi que se suma tambien
+    # en meses ya cubiertos por ella. Ver DECISIONS.md 2026-12-02.
+    def _entrada_mov(m):
+        e = {"empresa": None, "monto": round(m.get("monto") or 0, 2)}
+        if "DESEMPLEO" in (m.get("concepto") or "").upper():
+            e["tipo"] = "paro"
+        if "NO HABITUAL" in (m.get("nota") or "").upper():
+            e["habitual"] = False
+        return e
+
     for mes, movs in movimientos_por_mes.items():
-        if mes in by_month:
-            continue  # ya cubierto por la DB Nominas, evitar doble conteo
         no_irpf = [m for m in movs if (m.get("nota") or "").strip().upper() != "IRPF"]
+        if mes in by_month:
+            # ya cubierto por la DB Nominas: solo se agrega el paro
+            paro = [m for m in no_irpf if "DESEMPLEO" in (m.get("concepto") or "").upper()]
+            for m in paro:
+                by_month[mes]["monto"] += m.get("monto") or 0
+                by_month[mes]["pagos"] += 1
+                by_month[mes]["detalle"].append(_entrada_mov(m))
+            continue
         if not no_irpf:
             continue
         total = sum(m.get("monto") or 0 for m in no_irpf)
         by_month[mes] = {
             "monto": total, "empresa": None, "irpf": False,
             "pagos": len(no_irpf),
-            "detalle": [{"empresa": None, "monto": round(m.get("monto") or 0, 2)} for m in no_irpf]
+            "detalle": [_entrada_mov(m) for m in no_irpf]
         }
 
     # Devoluciones de Hacienda (IRPF): se suman al mes en que se cobraron.
@@ -1380,13 +1398,30 @@ def _compute_amortizacion(prestamo):
 
 
 def _nomina_habitual(nominas, mes_key):
+    """Nomina de referencia del ratio: ultimo mes con un unico pago habitual de
+    empleador; si el mes solo tiene paro, el paro hace de referencia provisional.
+    Se ignoran las entradas con habitual=False (Nota "No habitual"). Misma
+    logica que nominaHabitual() de js/charts.js. Ver DECISIONS.md 2026-12-02."""
     noms = sorted([n for n in nominas if n.get("mes") and n["mes"] <= mes_key],
                   key=lambda n: n["mes"])
     for n in reversed(noms):
-        if (n.get("pagos") or 1) > 1:
+        det = n.get("detalle") or []
+        if not det:
+            if (n.get("pagos") or 1) > 1:
+                continue
+            v = float(n.get("monto") or 0)
+            if v > 0:
+                return v
             continue
-        det = sum(float(x.get("monto") or 0) for x in (n.get("detalle") or []))
-        v = det if det > 0 else float(n.get("monto") or 0)
+        habituales = [x for x in det if x.get("habitual", True)]
+        empleador = [x for x in habituales if x.get("tipo") != "paro"]
+        paro = [x for x in habituales if x.get("tipo") == "paro"]
+        if empleador:
+            if len(empleador) > 1:
+                continue  # cambio de empleador o pago extra: mes atipico
+            v = float(empleador[0].get("monto") or 0)
+        else:
+            v = sum(float(x.get("monto") or 0) for x in paro)
         if v > 0:
             return v
     return None

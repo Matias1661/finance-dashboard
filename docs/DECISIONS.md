@@ -1,3 +1,23 @@
+## [2026-12-02] Nómina de referencia del ratio: ingresos no habituales y paro provisional
+
+**Contexto:** tras el fin del contrato con Luza (30/10/2026), en noviembre el único ingreso fue el
+pago de Segula por la semana en IVECO (551,50 €). `nominaHabitual()` / `_nomina_habitual()` toman el
+último mes con un solo pago como nómina de referencia, así que el ratio de diciembre salía en 179 %.
+Matías cobrará paro en diciembre (importe y fecha aún desconocidos) y empezó en Krown el 02/12/2026.
+
+**Decisión (confirmada por Matías):**
+- Ingresos no habituales: un movimiento de categoría Nomina cuya Nota contiene "No habitual" sigue
+  sumando al ingreso del mes (gráficos), pero su entrada en `detalle` lleva `habitual: false` y no
+  cuenta como nómina de referencia. Aplicado al pago de Segula del 27/11.
+- Paro: los movimientos con concepto DESEMPLEO entran en `detalle` con `tipo: "paro"`, también en
+  meses ya cubiertos por la DB Nominas (el paro nunca está en esa DB, así que no hay doble conteo).
+- Nómina de referencia de un mes: si hay pagos de empleador habituales, se usan (si son más de uno se
+  salta el mes, como antes); si solo hay paro, se usa el paro como referencia provisional. Así el paro
+  es la referencia hasta que llegue la primera nómina de Krown, que lo reemplaza sin tocar nada.
+- Hasta que se cobre el paro, la referencia es la última nómina completa de Luza (2.648,99 €):
+  optimista pero temporal. Si el paro de diciembre llega parcial (días de noviembre), el ratio de ese
+  mes sale alto hasta la primera nómina de Krown.
+
 ## [2026-12-02] Cuota aplicada de tarjetas revolving en pronósticos y KPI
 
 **Contexto:** desde noviembre 2026 las dos tarjetas tienen cuota mensual elegida de 5 €, inferior a

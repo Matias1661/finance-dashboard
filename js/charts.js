@@ -192,15 +192,31 @@ function renderKPIs(){
 // usa la última nómina con mes <= mesKey. Meses con IRPF: solo la suma de `detalle`
 // (sin la devolución). Meses con más de un pago (cambio de empresa, extras): se toma
 // la nómina habitual del mes anterior.
+// Nómina de referencia del ratio: último mes con un único pago habitual de
+// empleador; si el mes solo tiene paro (detalle tipo "paro"), el paro hace de
+// referencia provisional. Se ignoran entradas con habitual === false (Nota
+// "No habitual" en Movimientos). Misma lógica que _nomina_habitual() del sync.
+// Ver DECISIONS 2026-12-02.
 function nominaHabitual(mesKey){
   const noms = [...(window.FINANCE_STATE?.nominas || [])]
     .filter(n => n.mes && n.mes <= mesKey)
     .sort((a, b) => a.mes.localeCompare(b.mes));
   for(let i = noms.length - 1; i >= 0; i--){
     const n = noms[i];
-    if((n.pagos || 1) > 1) continue;
-    const det = (n.detalle || []).reduce((s, x) => s + (Number(x.monto) || 0), 0);
-    const v = det > 0 ? det : Number(n.monto) || 0;
+    const det = n.detalle || [];
+    let v;
+    if(det.length === 0){
+      if((n.pagos || 1) > 1) continue;
+      v = Number(n.monto) || 0;
+    } else {
+      const habituales = det.filter(x => x.habitual !== false);
+      const empleador = habituales.filter(x => x.tipo !== 'paro');
+      const paro = habituales.filter(x => x.tipo === 'paro');
+      if(empleador.length > 1) continue;
+      v = empleador.length === 1
+        ? Number(empleador[0].monto) || 0
+        : paro.reduce((s, x) => s + (Number(x.monto) || 0), 0);
+    }
     if(v > 0) return v;
   }
   return null;
