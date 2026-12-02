@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-11-30 21:03",
+  "generated_at": "2026-12-02 05:10",
   "movimientos": [
     {
       "fecha": "2026-11-25",
@@ -21549,7 +21549,7 @@
       {
         "mes": "2026-11",
         "peerberry": 8051.96,
-        "myinvestor": 0
+        "myinvestor": 3196
       }
     ],
     "rendimiento": [
@@ -21666,7 +21666,7 @@
       {
         "mes": "2026-11",
         "peerberry": 0.97,
-        "myinvestor": 0
+        "myinvestor": -1.44
       }
     ],
     "ganancia": [
@@ -21880,33 +21880,33 @@
       {
         "mes": "2026-11",
         "peerberry": 78.77,
-        "myinvestor": 0.0,
+        "myinvestor": -43.0,
         "peerberry_aportes": null,
-        "myinvestor_aportes": null,
+        "myinvestor_aportes": 470.0,
         "peerberry_capital": 8051.96,
-        "myinvestor_capital": null
+        "myinvestor_capital": 3196
       }
     ],
     "kpi": {
-      "pct_ultimo_mes": 0.44,
-      "pct_12m": 14.35,
-      "ganancia_12m": 1982.73,
-      "capital_actual": 11242.19,
-      "periodo_ultimo_mes": "2026-10",
+      "pct_ultimo_mes": 0.32,
+      "pct_12m": 14.96,
+      "ganancia_12m": 2061.6,
+      "capital_actual": 11247.96,
+      "periodo_ultimo_mes": "2026-11",
       "por_plataforma": {
         "peerberry": {
-          "pct_ultimo_mes": 0.42,
-          "pct_12m": 7.72,
-          "ganancia_12m": 513.73,
-          "capital_actual": 8473.19,
-          "periodo_ultimo_mes": "2026-10"
+          "pct_ultimo_mes": 0.95,
+          "pct_12m": 8.06,
+          "ganancia_12m": 557.6,
+          "capital_actual": 8051.96,
+          "periodo_ultimo_mes": "2026-11"
         },
         "myinvestor": {
-          "pct_ultimo_mes": 0.52,
-          "pct_12m": 19.78,
-          "ganancia_12m": 1469.0,
-          "capital_actual": 2769,
-          "periodo_ultimo_mes": "2026-10"
+          "pct_ultimo_mes": -1.44,
+          "pct_12m": 18.68,
+          "ganancia_12m": 1504.0,
+          "capital_actual": 3196,
+          "periodo_ultimo_mes": "2026-11"
         }
       }
     },
@@ -22182,8 +22182,20 @@
         "total": 0.44,
         "acumulado": 22.91,
         "acumulado_anio": 13.57,
-        "benchmark": -1.9,
-        "benchmark_acumulado": 17.61,
+        "benchmark": -0.81,
+        "benchmark_acumulado": 18.92,
+        "sin_aportes_pb": false,
+        "sin_aportes_mi": false
+      },
+      {
+        "mes": "2026-11",
+        "peerberry": 0.97,
+        "myinvestor": -1.44,
+        "total": 0.32,
+        "acumulado": 23.3,
+        "acumulado_anio": 13.93,
+        "benchmark": null,
+        "benchmark_acumulado": null,
         "sin_aportes_pb": false,
         "sin_aportes_mi": false
       }
@@ -23119,24 +23131,10 @@
     }
   ],
   "deuda_forecast": {
-    "generado": "2026-11-30",
+    "generado": "2026-12-02",
     "objetivo": 30,
     "llegada": "2027-12",
     "meses": [
-      {
-        "mes": "2026-11",
-        "cuotas": 1111.26,
-        "nomina": 2648.99,
-        "ratio": 41.95,
-        "detalle": {
-          "CaixaBank - Moto de Guille": 252.82,
-          "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
-          "MicroBank - SEAT Ibiza": 246.83,
-          "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
-        }
-      },
       {
         "mes": "2026-12",
         "cuotas": 1111.26,
