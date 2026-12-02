@@ -1,3 +1,12 @@
+## 2026-12-02 Extractos de noviembre y corrección de Visa Classic octubre
+
+- Cargados en Notion IKEA - Noviembre 2026 y Visa Classic - Noviembre 2026 (sin operaciones nuevas).
+  Las dos tarjetas pasan a cuota elegida de 5 € y el banco aplica la cuota mínima.
+- Dato corregido en Notion: Visa Classic - Octubre 2026 se había cargado con cuota de 100 €. El cargo
+  real del 01/11 fue de 56,44 € (Movimientos), así que amortización pasa de 67,25 a 23,69, aplazado
+  próximo de 2.475,34 a 2.518,90 (coincide con el aplazado anterior del extracto de noviembre) y
+  cuota elegida de 100 a 5. Sin cambios de código.
+
 ## 2026-12-02 Aviso de extracto de tarjeta faltante
 
 - `js/app.js` (`tarjetaExtractoStatus()`): el KPI "Estado extractos" calcula la fecha esperada desde
