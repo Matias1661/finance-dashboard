@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 12:01",
+  "generated_at": "2026-12-02 12:20",
   "movimientos": [
     {
       "fecha": "2026-12-01",
@@ -22991,6 +22991,29 @@
       "notas": "Columnas reflejan solo el componente revolving. Fraccionada ECOMMERCE NEW WE SAN SEBASTIAN (28/12/25, TIN 0%): cuota 10 de 10, 4,75€, pendiente 0,00€ (saldada). Importe total del recibo: 104,75€ (100,00 revolving + 4,75 fraccionado), cargo 05/11/2026. Discrepancia en el extracto: el bloque de cancelación total indica 802,18€ (794,40 de crédito dispuesto + 7,78€ intereses) frente a 810,48€ de capital pendiente en el detalle; se usan las cifras del detalle. El extracto no informa CER."
     },
     {
+      "nombre": "IKEA - Noviembre 2026",
+      "tarjeta": "IKEA",
+      "contrato": "WY 7230097",
+      "periodo_inicio": "2026-10-21",
+      "periodo_fin": "2026-11-20",
+      "fecha_cargo": "2026-12-05",
+      "cuota_mensual_elegida": 5,
+      "aplazado_anterior": 810.48,
+      "operaciones_periodo": 0,
+      "amortizacion": 6.81,
+      "intereses_periodo": 14.1,
+      "aplazado_proximo": 803.67,
+      "cer": null,
+      "tin_mensual": 1.74,
+      "tin_anual": 20.88,
+      "tae": 23,
+      "limite_inicial": 1200,
+      "limite_disponible": 375.42,
+      "fecha_proyectada_cierre": "2032-04-05",
+      "fraccionado_pendiente": 0,
+      "notas": "Columnas reflejan solo el componente revolving. Cuota mensual elegida baja a 5€ (antes 100€); se aplica la cuota mínima (2,58% = TIN máximo 1,74% + factor corrector 0,84%). Sin operaciones ni fraccionadas este periodo. Importe total del recibo: 20,91€ (6,81 capital + 14,10 intereses), cargo 05/12/2026. Discrepancia en el extracto: el bloque de cancelación total indica 796,62€ (789,57 de crédito dispuesto + 7,05€ intereses) frente a 803,67€ de capital pendiente en el detalle; se usan las cifras del detalle. El extracto no informa CER."
+    },
+    {
       "nombre": "Visa Classic - Enero 2026",
       "tarjeta": "Visa Classic",
       "contrato": "9613.18.0486311-07",
@@ -23204,12 +23227,12 @@
       "periodo_inicio": "2026-09-28",
       "periodo_fin": "2026-10-27",
       "fecha_cargo": "2026-11-01",
-      "cuota_mensual_elegida": 100,
+      "cuota_mensual_elegida": 5,
       "aplazado_anterior": 2742.59,
       "operaciones_periodo": -200,
-      "amortizacion": 67.25,
+      "amortizacion": 23.69,
       "intereses_periodo": 32.75,
-      "aplazado_proximo": 2475.34,
+      "aplazado_proximo": 2518.9,
       "cer": 15.38,
       "tin_mensual": 1.2,
       "tin_anual": 14.4,
@@ -23218,7 +23241,30 @@
       "limite_disponible": 524.66,
       "fecha_proyectada_cierre": "2029-05-01",
       "fraccionado_pendiente": null,
-      "notas": "Periodo 28/09 a 27/10/2026, sin compras. Pago a cuenta de 200€ el 22/10. Cuota de 100€ cargada el 01/11 (67,25€ capital + 32,75€ intereses)."
+      "notas": "Periodo 28/09 a 27/10/2026, sin compras. Pago a cuenta de 200€ el 22/10. Cuota cargada el 01/11: 56,44€ (cuota mínima, 23,69€ capital + 32,75€ intereses), según Movimientos y el aplazado anterior del extracto de noviembre (2.518,90). Corregido el 02/12/2026: se había cargado como cuota de 100€ (67,25 capital) con aplazado próximo 2.475,34."
+    },
+    {
+      "nombre": "Visa Classic - Noviembre 2026",
+      "tarjeta": "Visa Classic",
+      "contrato": "9613.18.0486311-07",
+      "periodo_inicio": "2026-10-28",
+      "periodo_fin": "2026-11-27",
+      "fecha_cargo": "2026-12-01",
+      "cuota_mensual_elegida": 5,
+      "aplazado_anterior": 2518.9,
+      "operaciones_periodo": 0,
+      "amortizacion": 26.63,
+      "intereses_periodo": 29.81,
+      "aplazado_proximo": 2492.27,
+      "cer": 15.39,
+      "tin_mensual": 1.2,
+      "tin_anual": 14.4,
+      "tae": 15.39,
+      "limite_inicial": 3000,
+      "limite_disponible": 507.73,
+      "fecha_proyectada_cierre": "2032-04-01",
+      "fraccionado_pendiente": null,
+      "notas": "Periodo 28/10 a 27/11/2026, sin compras. Cuota mensual elegida 5€; se aplica la cuota mínima (2,22% = TIN máximo 1,20% + factor corrector 1,02%). Cuota de 56,44€ cargada el 01/12 (26,63€ capital + 29,81€ intereses). Deuda total pendiente si se cancelase todo a 27.11.2026: 2.548,71€ (2.518,90 principal + 29,81 interés). Límite compartido entre todas las tarjetas del contrato."
     }
   ],
   "tarjetas_credito_operaciones": [
@@ -23316,327 +23362,343 @@
   "deuda_forecast": {
     "generado": "2026-12-02",
     "objetivo": 30,
-    "llegada": "2034-09",
+    "llegada": null,
     "meses": [
       {
         "mes": "2026-12",
-        "cuotas": 1111.26,
+        "cuotas": 988.61,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 20.91,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 56.44
         }
       },
       {
         "mes": "2027-01",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-02",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-03",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-04",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-05",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-06",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-07",
-        "cuotas": 1111.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 201.5,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 100.0,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-08",
-        "cuotas": 1092.61,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 198.12,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
-          "IKEA": 81.35,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-09",
-        "cuotas": 1011.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 183.37,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-10",
-        "cuotas": 1011.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 183.37,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-11",
-        "cuotas": 1011.26,
+        "cuotas": 921.26,
         "nomina": 551.5,
-        "ratio": 183.37,
+        "ratio": 167.05,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2027-12",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-01",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-02",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-03",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-04",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-05",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-06",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-07",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-08",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-09",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-10",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-11",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       },
       {
         "mes": "2028-12",
-        "cuotas": 758.44,
+        "cuotas": 668.44,
         "nomina": 551.5,
-        "ratio": 137.52,
+        "ratio": 121.2,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
+          "IKEA": 5.0,
           "MicroBank - SEAT Ibiza": 246.83,
           "Sabadell Consumer Finance - VW Golf": 218.12,
-          "Visa Classic": 100.0
+          "Visa Classic": 5.0
         }
       }
     ],
@@ -23675,6 +23737,16 @@
           "Extracto IKEA (05/11/2026): saldo 810,48 €, cuota 100,00 €",
           "Extracto Visa Classic (01/11/2026): saldo 2.475,34 €, cuota 100,00 €",
           "Nómina: 2.648,99 € → 551,50 €"
+        ]
+      },
+      {
+        "fecha": "2026-12-02",
+        "llegada": null,
+        "llegada_anterior": "2034-09",
+        "ratio_mes": 179.26,
+        "cambios": [
+          "Extracto IKEA (05/12/2026): saldo 803,67 €, cuota 5,00 € (antes 100,00 €)",
+          "Extracto Visa Classic (01/12/2026): saldo 2.492,27 €, cuota 5,00 € (antes 100,00 €)"
         ]
       }
     ]
