@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-02 13:21",
+  "generated_at": "2026-12-03 09:49",
   "movimientos": [
     {
       "fecha": "2026-12-01",
@@ -22362,8 +22362,8 @@
         "total": 0.32,
         "acumulado": 23.3,
         "acumulado_anio": 13.93,
-        "benchmark": null,
-        "benchmark_acumulado": null,
+        "benchmark": 1.04,
+        "benchmark_acumulado": 20.16,
         "sin_aportes_pb": false,
         "sin_aportes_mi": false
       }
@@ -23363,7 +23363,7 @@
     }
   ],
   "deuda_forecast": {
-    "generado": "2026-12-02",
+    "generado": "2026-12-03",
     "objetivo": 30,
     "llegada": "2027-12",
     "meses": [
