@@ -1,3 +1,24 @@
+## [2026-12-04] Curva del ratio de endeudamiento: histórico real y pronóstico bancario
+
+**Contexto:** la curva histórica dividía las cuotas por la nómina de referencia (última nómina
+habitual arrastrada). En noviembre 2026, sin empleo salvo la semana en Segula, mostraba 40,3 % con
+la nómina de Luza de septiembre, y diciembre bajaba a 35,7 % con la nómina prevista de Krown: la
+curva mejoraba justo en el peor mes. Matías esperaba un pico.
+
+**Decisión (confirmada por Matías):**
+- Histórico (meses cerrados): ratio real = cuotas del mes / ingresos laborales cobrados ese mes
+  (suma de `detalle`: nóminas, paro y pagos no habituales; sin devoluciones de IRPF). Funciones
+  `ingresoRealMes()` y `computeDebtRatioReal()` en `js/charts.js`.
+- Tope del gráfico en 100 % (`TOPE_RATIO_REAL`): los meses por encima o sin ingresos se dibujan en
+  100 % con un triángulo y el tooltip muestra el valor real. Noviembre 2026: 193,6 %.
+- Mes en curso y pronóstico: ratio bancario con la nómina de referencia (sin cambios), marcado como
+  estimado en el tooltip.
+- KPI "Ratio de endeudamiento" de la solapa Deuda: sigue siendo bancario; muestra cuotas / nómina y
+  el ratio real del último mes cerrado si difiere más de 5 pp. Tarjeta del Resumen: mes en curso
+  bancario, meses anteriores reales.
+- Limitación aceptada: los cambios de empleador o finiquitos cobrados en el mismo mes bajan el ratio
+  real de ese mes (mayo 2026: 25,9 %; octubre 2026: 41,0 %).
+
 ## [2026-12-04] Nómina prevista por contrato (Krown) en el ratio de endeudamiento
 
 **Contexto:** Matías firmó con Krown (alta 02/12/2026) un contrato de 45.000 € brutos anuales. Hasta

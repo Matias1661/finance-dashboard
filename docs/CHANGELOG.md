@@ -1,3 +1,13 @@
+## 2026-12-04 Curva del ratio: histórico real, tope 100 %
+
+- `js/charts.js`: nuevas `ingresoRealMes()` y `computeDebtRatioReal()`; `renderDebtRatioChart()`
+  dibuja el histórico con el ratio real topado en 100 % (triángulo si se topa) y arranca el
+  pronóstico en el mes en curso con el ratio bancario; eje Y con máximo 100 %. La tarjeta del
+  Resumen muestra los meses anteriores con el ratio real.
+- `js/app.js` (`renderDeuda()`): el KPI del ratio muestra cuotas / nómina de referencia y el ratio
+  real del último mes cerrado si difiere más de 5 pp. Pedido por Matías. Ver `DECISIONS.md`
+  2026-12-04.
+
 ## 2026-12-04 Nómina prevista por contrato (Krown) y no habituales en la DB Nominas
 
 - `scripts/sync_finance_data.py`: nueva `NOMINA_PREVISTA` y `_nomina_prevista_activa()`;

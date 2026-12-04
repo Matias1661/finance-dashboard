@@ -1705,7 +1705,18 @@ function renderDeuda(){
     <div class="card"${r.ratio !== null && r.ratio > 35 ? ' style="border:1.5px solid var(--red)"' : ''}>
       <div class="card-title">Ratio de endeudamiento</div>
       <div style="font-size:22px;font-weight:600;color:${colorRatio}">${r.ratio === null ? '—' : fmtPct(r.ratio)}</div>
-      ${r.ratio === null ? sub('Sin nómina disponible') : ''}
+      ${r.ratio === null ? sub('Sin nómina disponible') : sub(`Bancario: ${formatEUR(r.cuotas)} / ${formatEUR(r.nomina)}${r.prevista ? ' (nómina prevista)' : ''}`)}
+      ${(() => {
+        // Ratio real del último mes cerrado, solo si difiere más de 5 pp del
+        // bancario. Ver DECISIONS 2026-12-04 (ratio real).
+        if(typeof computeDebtRatioReal !== 'function' || r.ratio === null) return '';
+        const d = new Date(hoy.getFullYear(), hoy.getMonth() - 1, 1);
+        const mesAnt = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
+        const rr = computeDebtRatioReal(mesAnt);
+        const nombre = d.toLocaleDateString('es-ES', { month: 'long' });
+        if(rr.sinIngresos) return rr.cuotas > 0 ? sub(`Real ${nombre}: sin ingresos`) : '';
+        return Math.abs(rr.ratio - r.ratio) > 5 ? sub(`Real ${nombre}: ${fmtPct(rr.ratio)}`) : '';
+      })()}
     </div>
     <div class="card">
       <div class="card-title">TIN/TAE ponderado</div>

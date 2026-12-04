@@ -167,15 +167,18 @@ function renderKPIs(){
         const d = new Date(hoy.getFullYear(), hoy.getMonth() - i, 1);
         return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}`;
       });
-      const ratios = meses.map(m => ({ mes: m, ...computeDebtRatio(m) }));
+      // Mes en curso: ratio bancario. Meses anteriores: ratio real, como la
+      // curva de la solapa Deuda (DECISIONS 2026-12-04).
+      const ratios = meses.map((m, i) => i === 0 ? { mes: m, ...computeDebtRatio(m) }
+        : (r => ({ mes: m, ...r, ratio: r.sinIngresos ? null : r.ratio }))(computeDebtRatioReal(m)));
       const colorRatio = r => r === null ? 'var(--text-secondary)'
         : r > 35 ? 'var(--red)' : r > 30 ? 'var(--amber)' : 'var(--green)';
       const fmtPct = r => r === null ? '—' : r.toFixed(1).replace('.', ',') + '%';
       const actual = ratios[0];
       const previos = ratios.slice(1).map(x => `
         <div style="display:flex;justify-content:space-between;margin-top:4px">
-          <span>${MESES_CORTOS[parseInt(x.mes.slice(5,7),10)-1]} ${x.mes.slice(2,4)}</span>
-          <span style="font-family:'DM Mono';color:${colorRatio(x.ratio)}">${fmtPct(x.ratio)}</span>
+          <span>${MESES_CORTOS[parseInt(x.mes.slice(5,7),10)-1]} ${x.mes.slice(2,4)} (real)</span>
+          <span style="font-family:'DM Mono';color:${x.sinIngresos ? 'var(--red)' : colorRatio(x.ratio)}">${x.sinIngresos ? 'sin ingresos' : fmtPct(x.ratio)}</span>
         </div>`).join('');
       return `
     <div class="card"${actual.ratio !== null && actual.ratio > 35 ? ' style="border:1.5px solid var(--red)"' : ''}>
@@ -265,6 +268,26 @@ function computeDebtRatio(mesKey){
   const nomina = nominaHabitual(mesKey);
   const ratio = nomina ? cuotas / nomina * 100 : null;
   return { cuotas, nomina, ratio, prevista: nominaPrevistaActiva(mesKey) !== null };
+}
+
+// Ingresos laborales realmente cobrados en el mes: nóminas, paro y pagos no
+// habituales (suma de `detalle`), sin devoluciones de IRPF. Meses del
+// histórico manual sin detalle: `monto`. Ver DECISIONS 2026-12-04 (ratio real).
+function ingresoRealMes(mesKey){
+  const n = (window.FINANCE_STATE?.nominas || []).find(x => x.mes === mesKey);
+  if(!n) return 0;
+  const det = n.detalle || [];
+  if(det.length) return det.reduce((s, x) => s + (Number(x.monto) || 0), 0);
+  return n.irpf ? 0 : Number(n.monto) || 0;
+}
+
+// Ratio real del mes: mismas cuotas que computeDebtRatio() sobre los ingresos
+// cobrados ese mes. Sin ingresos: ratio null y sinIngresos = true.
+function computeDebtRatioReal(mesKey){
+  const { cuotas } = computeDebtRatio(mesKey);
+  const ingreso = ingresoRealMes(mesKey);
+  return { cuotas, ingreso, ratio: ingreso > 0 ? cuotas / ingreso * 100 : null,
+           sinIngresos: !(ingreso > 0) };
 }
 
 function renderMonthly(){
@@ -1164,13 +1187,17 @@ function renderTarjetasChart(){
 }
 
 /* Evolución del ratio de endeudamiento (solapa Deuda): histórico desde
- * INICIO_CURVA_RATIO_DEUDA hasta el mes en curso con computeDebtRatio(),
+ * INICIO_CURVA_RATIO_DEUDA hasta el mes anterior al en curso con el ratio
+ * real (computeDebtRatioReal(), cuotas / ingresos cobrados, topado en
+ * TOPE_RATIO_REAL; desde 2026-12-04), el mes en curso con el ratio bancario
+ * (computeDebtRatio()) como arranque del pronóstico,
  * pronóstico hasta FIN_CURVA_RATIO_DEUDA con la serie que genera
  * sync_finance_data.py (deuda_forecast en finance_data.json) y "Curva ideal"
  * fija (CURVA_IDEAL_RATIO_DEUDA). Desde 2026-10-21 sin línea de objetivo,
  * marca de llegada ni banderitas de cambios de pronóstico. Ver DECISIONS
  * 2026-10-21 (curva ideal). */
 const FIN_CURVA_RATIO_DEUDA = '2028-12';
+const TOPE_RATIO_REAL = 100;
 
 /* Curva ideal: foto fija calculada el 21/10/2026, no se recalcula. Supuestos
  * (versión 2, 21/10/2026): venta del Golf en marzo 2027 por 22.800 € (cobro
@@ -1241,9 +1268,14 @@ function renderDebtRatioChart(){
   const colorPunto = v => v === null ? 'rgba(0,0,0,0.2)'
     : v > 35 ? 'rgba(200,40,40,0.95)' : v > 30 ? 'rgba(154,98,0,0.95)' : 'rgba(13,138,82,0.95)';
 
-  // Histórico
-  const datos = meses.map(k => k <= fin ? computeDebtRatio(k) : null);
-  const hist = datos.map(d => d && d.ratio !== null ? r1(d.ratio) : null);
+  // Histórico: ratio real de meses cerrados, topado en TOPE_RATIO_REAL (los
+  // meses sin ingresos se dibujan en el tope).
+  const datos = meses.map(k => k < fin ? computeDebtRatioReal(k) : null);
+  const hist = datos.map(d => !d ? null
+    : d.sinIngresos ? (d.cuotas > 0 ? TOPE_RATIO_REAL : null)
+    : r1(Math.min(d.ratio, TOPE_RATIO_REAL)));
+  const topado = datos.map(d => !!d && (d.sinIngresos ? d.cuotas > 0 : d.ratio > TOPE_RATIO_REAL));
+  const bancoFin = computeDebtRatio(fin);
 
   // Pronóstico (desde el mes en curso, para que la línea empalme con el histórico)
   const fc = window.FINANCE_STATE?.deudaForecast || null;
@@ -1251,7 +1283,7 @@ function renderDebtRatioChart(){
   (fc?.meses || []).forEach(x => { fcMap[x.mes] = x; });
   const prono = meses.map((k, i) => {
     if(k < fin) return null;
-    if(k === fin) return hist[i];
+    if(k === fin) return bancoFin.ratio !== null ? r1(bancoFin.ratio) : null;
     return fcMap[k] ? r1(fcMap[k].ratio) : null;
   });
 
@@ -1291,8 +1323,9 @@ function renderDebtRatioChart(){
       labels: meses.map(mesCorto),
       datasets: [
         {
-          label: 'Ratio de endeudamiento',
+          label: 'Ratio real (ingresos cobrados)',
           data: hist,
+          pointStyle: topado.map(t => t ? 'triangle' : 'circle'),
           borderColor: 'rgba(66,133,180,0.9)',
           backgroundColor: 'rgba(66,133,180,0.9)',
           pointBackgroundColor: hist.map(colorPunto),
@@ -1302,14 +1335,14 @@ function renderDebtRatioChart(){
           spanGaps: true
         },
         {
-          label: 'Pronóstico',
+          label: 'Pronóstico (nómina de referencia)',
           data: prono,
           borderColor: 'rgba(66,133,180,0.6)',
           backgroundColor: 'rgba(66,133,180,0.6)',
           borderDash: [5, 4],
           pointBackgroundColor: '#fff',
           pointBorderColor: prono.map(colorPunto),
-          pointRadius: prono.map((v, i) => i === idxFin ? 0 : 3),
+          pointRadius: prono.map((v, i) => i === idxFin ? 5 : 3),
           tension: 0,
           spanGaps: false
         },
@@ -1333,19 +1366,23 @@ function renderDebtRatioChart(){
       plugins: {
         legend: { display: true, position: 'bottom' },
         tooltip: {
-          filter: it => it.raw !== null && it.raw !== undefined
-            && !(it.datasetIndex === 1 && it.dataIndex === idxFin),
+          filter: it => it.raw !== null && it.raw !== undefined,
           callbacks: {
             label: c => {
               if(c.datasetIndex === 2) return `Curva ideal: ${fmtPct(c.parsed.y)}`;
               if(c.datasetIndex === 1){
+                if(c.dataIndex === idxFin){
+                  return `Mes en curso (estimado): ${fmtPct(c.parsed.y)} (${formatEUR(bancoFin.cuotas)} / ${formatEUR(bancoFin.nomina)}${bancoFin.prevista ? ' prevista' : ''})`;
+                }
                 const f = fcMap[meses[c.dataIndex]];
                 const txt = `Pronóstico: ${fmtPct(c.parsed.y)}`;
                 return f ? `${txt} (${formatEUR(f.cuotas)} / ${formatEUR(f.nomina)})` : txt;
               }
               const d = datos[c.dataIndex];
-              if(!d || d.ratio === null) return 'Sin nómina disponible';
-              return `Ratio: ${fmtPct(d.ratio)} (${formatEUR(d.cuotas)} / ${formatEUR(d.nomina)})`;
+              if(!d) return '';
+              if(d.sinIngresos) return `Sin ingresos: ${formatEUR(d.cuotas)} de cuotas (dibujado en ${TOPE_RATIO_REAL}%)`;
+              const extra = d.ratio > TOPE_RATIO_REAL ? `, dibujado en ${TOPE_RATIO_REAL}%` : '';
+              return `Ratio real: ${fmtPct(d.ratio)} (${formatEUR(d.cuotas)} / ${formatEUR(d.ingreso)} cobrados${extra})`;
             },
             afterLabel: c => c.datasetIndex === 1 ? cambiosPronostico(meses[c.dataIndex]) : []
           }
@@ -1355,6 +1392,7 @@ function renderDebtRatioChart(){
         y: {
           beginAtZero: true,
           suggestedMax: 50,
+          max: TOPE_RATIO_REAL,
           ticks: { callback: v => v + '%' }
         }
       }
