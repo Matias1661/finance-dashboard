@@ -1,6 +1,41 @@
 {
-  "generated_at": "2026-12-03 09:49",
+  "generated_at": "2026-12-04 11:00",
   "movimientos": [
+    {
+      "fecha": "2026-12-03",
+      "concepto": "VIVAGYM",
+      "monto": -9.9,
+      "categoria": "Salud y Belleza",
+      "nota": null
+    },
+    {
+      "fecha": "2026-12-03",
+      "concepto": "TRANSFER INMEDIATA",
+      "monto": 50,
+      "categoria": "Guille",
+      "nota": null
+    },
+    {
+      "fecha": "2026-12-02",
+      "concepto": "RECIBO UNICO MYBOX",
+      "monto": -108.51,
+      "categoria": "Gastos coche",
+      "nota": null
+    },
+    {
+      "fecha": "2026-12-02",
+      "concepto": "TRANSFER INMEDIATA",
+      "monto": 50,
+      "categoria": "Guille",
+      "nota": null
+    },
+    {
+      "fecha": "2026-12-02",
+      "concepto": "TRANSF. A SU FAVOR",
+      "monto": 438.3,
+      "categoria": "Guille",
+      "nota": null
+    },
     {
       "fecha": "2026-12-01",
       "concepto": "TRANSF. A SU FAVOR",
@@ -22362,8 +22397,8 @@
         "total": 0.32,
         "acumulado": 23.3,
         "acumulado_anio": 13.93,
-        "benchmark": 1.04,
-        "benchmark_acumulado": 20.16,
+        "benchmark": 1.45,
+        "benchmark_acumulado": 20.65,
         "sin_aportes_pb": false,
         "sin_aportes_mi": false
       }
@@ -22711,19 +22746,18 @@
     },
     {
       "mes": "2026-11",
-      "empresa": null,
+      "empresa": "SEGULA",
       "monto": 551.5,
       "irpf": false,
       "pagos": 1,
       "detalle": [
         {
-          "empresa": null,
-          "monto": 551.5,
-          "habitual": false
+          "empresa": "SEGULA",
+          "monto": 551.5
         }
       ],
       "estimado": false,
-      "etapa": "Sin nómina"
+      "etapa": "SEGULA"
     }
   ],
   "prestamos": [
@@ -23363,15 +23397,15 @@
     }
   ],
   "deuda_forecast": {
-    "generado": "2026-12-03",
+    "generado": "2026-12-04",
     "objetivo": 30,
-    "llegada": "2027-12",
+    "llegada": "2034-09",
     "meses": [
       {
         "mes": "2026-12",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23384,8 +23418,8 @@
       {
         "mes": "2027-01",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23398,8 +23432,8 @@
       {
         "mes": "2027-02",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23412,8 +23446,8 @@
       {
         "mes": "2027-03",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23426,8 +23460,8 @@
       {
         "mes": "2027-04",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23440,8 +23474,8 @@
       {
         "mes": "2027-05",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23454,8 +23488,8 @@
       {
         "mes": "2027-06",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23468,8 +23502,8 @@
       {
         "mes": "2027-07",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23482,8 +23516,8 @@
       {
         "mes": "2027-08",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23496,8 +23530,8 @@
       {
         "mes": "2027-09",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23510,8 +23544,8 @@
       {
         "mes": "2027-10",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23524,8 +23558,8 @@
       {
         "mes": "2027-11",
         "cuotas": 988.61,
-        "nomina": 2648.99,
-        "ratio": 37.32,
+        "nomina": 551.5,
+        "ratio": 179.26,
         "detalle": {
           "CaixaBank - Moto de Guille": 252.82,
           "CaixaBank - Talho Argentino": 193.49,
@@ -23538,8 +23572,8 @@
       {
         "mes": "2027-12",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23551,8 +23585,8 @@
       {
         "mes": "2028-01",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23564,8 +23598,8 @@
       {
         "mes": "2028-02",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23577,8 +23611,8 @@
       {
         "mes": "2028-03",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23590,8 +23624,8 @@
       {
         "mes": "2028-04",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23603,8 +23637,8 @@
       {
         "mes": "2028-05",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23616,8 +23650,8 @@
       {
         "mes": "2028-06",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23629,8 +23663,8 @@
       {
         "mes": "2028-07",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23642,8 +23676,8 @@
       {
         "mes": "2028-08",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23655,8 +23689,8 @@
       {
         "mes": "2028-09",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23668,8 +23702,8 @@
       {
         "mes": "2028-10",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23681,8 +23715,8 @@
       {
         "mes": "2028-11",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23694,8 +23728,8 @@
       {
         "mes": "2028-12",
         "cuotas": 735.79,
-        "nomina": 2648.99,
-        "ratio": 27.78,
+        "nomina": 551.5,
+        "ratio": 133.42,
         "detalle": {
           "CaixaBank - Talho Argentino": 193.49,
           "IKEA": 20.91,
@@ -23766,6 +23800,15 @@
         "ratio_mes": 37.32,
         "cambios": [
           "Nómina: 551,50 € → 2.648,99 €"
+        ]
+      },
+      {
+        "fecha": "2026-12-04",
+        "llegada": "2034-09",
+        "llegada_anterior": "2027-12",
+        "ratio_mes": 179.26,
+        "cambios": [
+          "Nómina: 2.648,99 € → 551,50 €"
         ]
       }
     ]

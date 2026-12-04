@@ -228,5 +228,38 @@
         }
       }
     }
+  },
+  {
+    "fecha": "2026-12-04",
+    "llegada": "2034-09",
+    "llegada_anterior": "2027-12",
+    "ratio_mes": 179.26,
+    "cambios": [
+      "Nómina: 2.648,99 € → 551,50 €"
+    ],
+    "insumos": {
+      "nomina": 551.5,
+      "anticipadas": [
+        "CaixaBank - Moto de Guille|2026-10-21|300.00"
+      ],
+      "cuotas_prestamos": {
+        "CaixaBank - Moto de Guille": 277.95,
+        "Sabadell Consumer Finance - VW Golf": 218.12,
+        "MicroBank - SEAT Ibiza": 246.83,
+        "CaixaBank - Talho Argentino": 193.49
+      },
+      "tarjetas": {
+        "IKEA": {
+          "fecha_cargo": "2026-12-05",
+          "cuota": 20.91,
+          "saldo": 803.67
+        },
+        "Visa Classic": {
+          "fecha_cargo": "2026-12-01",
+          "cuota": 56.44,
+          "saldo": 2492.27
+        }
+      }
+    }
   }
 ]
