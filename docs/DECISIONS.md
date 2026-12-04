@@ -9,8 +9,9 @@ curva mejoraba justo en el peor mes. Matías esperaba un pico.
 - Histórico (meses cerrados): ratio real = cuotas del mes / ingresos laborales cobrados ese mes
   (suma de `detalle`: nóminas, paro y pagos no habituales; sin devoluciones de IRPF). Funciones
   `ingresoRealMes()` y `computeDebtRatioReal()` en `js/charts.js`.
-- Tope del gráfico en 100 % (`TOPE_RATIO_REAL`): los meses por encima o sin ingresos se dibujan en
-  100 % con un triángulo y el tooltip muestra el valor real. Noviembre 2026: 193,6 %.
+- Tope del gráfico en 55 % (`TOPE_RATIO_REAL`) y eje Y fijo hasta 60 % (`MAX_EJE_RATIO`), ajustado
+  por Matías el mismo día (primero 100 %): los meses por encima o sin ingresos se dibujan en 55 % con
+  un triángulo y el tooltip muestra el valor real. Noviembre 2026: 193,6 %.
 - Mes en curso y pronóstico: ratio bancario con la nómina de referencia (sin cambios), marcado como
   estimado en el tooltip.
 - KPI "Ratio de endeudamiento" de la solapa Deuda: sigue siendo bancario; muestra cuotas / nómina y

@@ -1,3 +1,8 @@
+## 2026-12-04 Curva del ratio: tope 55 %, eje Y fijo en 60 %
+
+- `js/charts.js`: `TOPE_RATIO_REAL` pasa de 100 a 55 y nuevo `MAX_EJE_RATIO = 60` como máximo del
+  eje Y. Pedido por Matías. Ver `DECISIONS.md` 2026-12-04.
+
 ## 2026-12-04 Curva del ratio: histórico real, tope 100 %
 
 - `js/charts.js`: nuevas `ingresoRealMes()` y `computeDebtRatioReal()`; `renderDebtRatioChart()`

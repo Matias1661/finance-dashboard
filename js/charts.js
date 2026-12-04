@@ -1189,7 +1189,7 @@ function renderTarjetasChart(){
 /* Evolución del ratio de endeudamiento (solapa Deuda): histórico desde
  * INICIO_CURVA_RATIO_DEUDA hasta el mes anterior al en curso con el ratio
  * real (computeDebtRatioReal(), cuotas / ingresos cobrados, topado en
- * TOPE_RATIO_REAL; desde 2026-12-04), el mes en curso con el ratio bancario
+ * TOPE_RATIO_REAL, eje hasta MAX_EJE_RATIO; desde 2026-12-04), el mes en curso con el ratio bancario
  * (computeDebtRatio()) como arranque del pronóstico,
  * pronóstico hasta FIN_CURVA_RATIO_DEUDA con la serie que genera
  * sync_finance_data.py (deuda_forecast en finance_data.json) y "Curva ideal"
@@ -1197,7 +1197,8 @@ function renderTarjetasChart(){
  * marca de llegada ni banderitas de cambios de pronóstico. Ver DECISIONS
  * 2026-10-21 (curva ideal). */
 const FIN_CURVA_RATIO_DEUDA = '2028-12';
-const TOPE_RATIO_REAL = 100;
+const TOPE_RATIO_REAL = 55;   // valor donde se dibujan los meses topados
+const MAX_EJE_RATIO = 60;     // máximo fijo del eje Y
 
 /* Curva ideal: foto fija calculada el 21/10/2026, no se recalcula. Supuestos
  * (versión 2, 21/10/2026): venta del Golf en marzo 2027 por 22.800 € (cobro
@@ -1392,7 +1393,7 @@ function renderDebtRatioChart(){
         y: {
           beginAtZero: true,
           suggestedMax: 50,
-          max: TOPE_RATIO_REAL,
+          max: MAX_EJE_RATIO,
           ticks: { callback: v => v + '%' }
         }
       }
