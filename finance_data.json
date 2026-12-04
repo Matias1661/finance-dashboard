@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-04 11:30",
+  "generated_at": "2026-12-04 16:45",
   "movimientos": [
     {
       "fecha": "2026-12-03",
@@ -22397,8 +22397,8 @@
         "total": 0.32,
         "acumulado": 23.3,
         "acumulado_anio": 13.93,
-        "benchmark": 1.45,
-        "benchmark_acumulado": 20.65,
+        "benchmark": 1.77,
+        "benchmark_acumulado": 21.03,
         "sin_aportes_pb": false,
         "sin_aportes_mi": false
       }
