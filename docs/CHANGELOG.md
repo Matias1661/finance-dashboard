@@ -1,3 +1,14 @@
+## 2026-12-04 Nómina prevista por contrato (Krown) y no habituales en la DB Nominas
+
+- `scripts/sync_finance_data.py`: nueva `NOMINA_PREVISTA` y `_nomina_prevista_activa()`;
+  `_nomina_habitual()` la usa como referencia hasta la primera nómina de Krown; `insumos` del
+  forecast registra `nomina_prevista`; `finance_data.json` exporta `nomina_prevista`.
+  `build_nominas()` marca `habitual: false` las nóminas de la DB que coinciden en mes e importe con
+  un movimiento con Nota "No habitual" (Segula 27/11).
+- `js/charts.js`: `nominaPrevistaActiva()` en `nominaHabitual()`; la tarjeta del ratio indica
+  "(prevista Krown)". `js/app.js` carga `nominaPrevista`. Pedido por Matías. Ver `DECISIONS.md`
+  2026-12-04.
+
 ## 2026-12-04 Gasto neto mensual por categoría en el gráfico Ingresos vs gastos
 
 - `js/charts.js` (`renderMonthly()`): el gasto neto de cada mes, el rombo de ritmo promedio y el

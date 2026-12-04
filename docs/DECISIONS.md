@@ -1,3 +1,30 @@
+## [2026-12-04] Nómina prevista por contrato (Krown) en el ratio de endeudamiento
+
+**Contexto:** Matías firmó con Krown (alta 02/12/2026) un contrato de 45.000 € brutos anuales. Hasta
+que llegue la primera nómina, la referencia del ratio era la última nómina con un solo pago: el pago
+de Segula (551,50 €), que había vuelto a contar porque desde el sync del 04/12 también está en la DB
+Nominas, y la marca "No habitual" solo existía en Movimientos. El ratio de diciembre salía en 179 %
+y el pronóstico sin llegada.
+
+**Decisión (confirmada por Matías):**
+- Nueva constante `NOMINA_PREVISTA` en `sync_finance_data.py` (Krown, desde 2026-12, neto 2.766,13 €),
+  exportada como `nomina_prevista` en `finance_data.json`. Desde ese mes y mientras la DB Nominas no
+  tenga ninguna nómina habitual cuya empresa contenga "KROWN", es la nómina de referencia del
+  pronóstico y de la tarjeta del ratio (`_nomina_prevista_activa()` / `nominaPrevistaActiva()`).
+  La primera nómina real de Krown la reemplaza sin tocar nada.
+- Neto estimado con 12 pagas (elección de Matías): SS del trabajador 6,50 % (contingencias comunes
+  4,70 + desempleo 1,55 + FP 0,10 + MEI 0,15) = 2.925 €; rendimiento neto 40.075 € (otros gastos
+  2.000 €); IRPF con escala estatal 2026 (mínimo 5.550 €) y escala de Madrid 2026 (mínimo personal
+  5.956,65 €) = 8.881,46 €; neto anual 33.193,54 € / 12. Supuestos: sin descendientes ni
+  discapacidad, contrato indefinido, residencia en Madrid. Es cuota anual, no la retención exacta de
+  la nómina. Fuentes: https://www.sage.com/es-es/blog/las-cotizaciones-a-la-seguridad-social-conceptos-bases-y-porcentajes/
+  y https://guiafiscal.es/irpf/madrid/.
+- Ingresos no habituales en la DB Nominas: si en el mismo mes hay un movimiento de categoría Nomina
+  con Nota "No habitual" y el mismo importe, la entrada de la DB lleva `habitual: false`. Corrige el
+  caso Segula.
+- Limitación: la primera nómina de Krown (diciembre) será parcial (alta el día 2), así que el ratio
+  de ese mes saldrá algo más alto que con una nómina completa hasta la siguiente.
+
 ## [2026-12-04] Gasto neto mensual: reembolsos solo dentro de su categoría
 
 **Contexto:** el gráfico Ingresos vs gastos (`renderMonthly()`) restaba todos los ingresos de

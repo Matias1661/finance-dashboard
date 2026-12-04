@@ -599,6 +599,20 @@ def build_nominas(pages, movimientos=None):
             "detalle": [_entrada_mov(m) for m in no_irpf]
         }
 
+    # Nominas de la DB Nominas marcadas como no habituales en Movimientos
+    # (Nota "No habitual", mismo mes e importe): su entrada de detalle lleva
+    # habitual=False, igual que si vinieran del fallback de Movimientos. Caso
+    # Segula 27/11/2026, ver DECISIONS.md 2026-12-04.
+    for mes, movs in movimientos_por_mes.items():
+        if mes not in by_month:
+            continue
+        no_hab = [round(m.get("monto") or 0, 2) for m in movs
+                  if "NO HABITUAL" in (m.get("nota") or "").upper()]
+        for e in by_month[mes]["detalle"]:
+            if e.get("empresa") and e.get("habitual", True) and e["monto"] in no_hab:
+                e["habitual"] = False
+                no_hab.remove(e["monto"])
+
     # Devoluciones de Hacienda (IRPF): se suman al mes en que se cobraron.
     for mov in (movimientos or []):
         if mov.get("categoria") != "Nomina":
@@ -1336,6 +1350,19 @@ OBJETIVO_RATIO_DEUDA = 30
 FIN_CURVA_RATIO_DEUDA = "2028-12"
 FORECAST_HISTORY_FILE = "debt_forecast_history.json"
 
+# Nomina prevista por contrato (ver DECISIONS.md 2026-12-04): desde "desde",
+# mientras no haya en la DB Nominas ninguna nomina habitual cuya empresa
+# contenga "clave", la nomina de referencia del ratio es "monto" (neto mensual
+# estimado). La primera nomina real de esa empresa la reemplaza sola.
+# Krown: 45.000 EUR brutos/anio, 12 pagas, alta 02/12/2026. Neto estimado:
+# SS trabajador 6,50 % (CC 4,70 + desempleo 1,55 + FP 0,10 + MEI 0,15) =
+# 2.925; rendimiento neto 40.075 (otros gastos 2.000); IRPF escala estatal
+# (minimo 5.550) + escala Madrid 2026 (minimo 5.956,65) = 8.881,46; neto
+# anual 33.193,54 / 12 = 2.766,13. Supuestos: sin descendientes ni
+# discapacidad, contrato indefinido, residencia en Madrid.
+NOMINA_PREVISTA = {"empresa": "Krown", "clave": "KROWN", "desde": "2026-12",
+                   "monto": 2766.13, "bruto_anual": 45000, "pagas": 12}
+
 
 def _ultimo_dia(anio, mes0):
     """Ultimo dia del mes (mes0 en base 0)."""
@@ -1397,11 +1424,32 @@ def _compute_amortizacion(prestamo):
     return schedule
 
 
+def _nomina_prevista_activa(nominas, mes_key):
+    """Neto previsto por contrato si aplica a mes_key: mes_key >= desde y
+    todavia no hay ninguna nomina habitual de esa empresa (en cualquier mes
+    desde "desde"). Si no aplica, None."""
+    p = NOMINA_PREVISTA
+    if not p or mes_key < p["desde"]:
+        return None
+    for n in nominas:
+        if not n.get("mes") or n["mes"] < p["desde"]:
+            continue
+        for x in (n.get("detalle") or []):
+            if x.get("habitual", True) and p["clave"] in (x.get("empresa") or "").upper():
+                return None
+    return float(p["monto"])
+
+
 def _nomina_habitual(nominas, mes_key):
     """Nomina de referencia del ratio: ultimo mes con un unico pago habitual de
     empleador; si el mes solo tiene paro, el paro hace de referencia provisional.
     Se ignoran las entradas con habitual=False (Nota "No habitual"). Misma
-    logica que nominaHabitual() de js/charts.js. Ver DECISIONS.md 2026-12-02."""
+    logica que nominaHabitual() de js/charts.js. Ver DECISIONS.md 2026-12-02.
+    Desde NOMINA_PREVISTA["desde"] y hasta la primera nomina habitual de esa
+    empresa, devuelve la nomina prevista por contrato (DECISIONS.md 2026-12-04)."""
+    prev = _nomina_prevista_activa(nominas, mes_key)
+    if prev:
+        return prev
     noms = sorted([n for n in nominas if n.get("mes") and n["mes"] <= mes_key],
                   key=lambda n: n["mes"])
     for n in reversed(noms):
@@ -1537,6 +1585,7 @@ def build_debt_forecast(prestamos, tarjetas, nominas, hoy):
 
     insumos = {
         "nomina": round(nomina, 2),
+        "nomina_prevista": _nomina_prevista_activa(nominas, mes_actual) is not None,
         "anticipadas": sorted(
             f'{p.get("nombre")}|{a.get("fecha")}|{float(a.get("importe") or 0):.2f}'
             for p in prestamos for a in (p.get("amortizaciones_anticipadas") or [])),
@@ -1581,7 +1630,10 @@ def _describir_cambios(prev, cur):
                 txt += f" (antes {eur(antes['cuota'])})"
             out.append(txt)
     if abs(prev.get("nomina", 0) - cur["nomina"]) > 0.005:
-        out.append(f"Nómina: {eur(prev.get('nomina', 0))} → {eur(cur['nomina'])}")
+        txt = f"Nómina: {eur(prev.get('nomina', 0))} → {eur(cur['nomina'])}"
+        if cur.get("nomina_prevista"):
+            txt += f" (prevista por contrato {NOMINA_PREVISTA['empresa']})"
+        out.append(txt)
     return out
 
 
@@ -1736,7 +1788,8 @@ if __name__ == "__main__":
             "prestamos": prestamos,
             "tarjetas_credito": tarjetas_credito,
             "tarjetas_credito_operaciones": tarjetas_credito_operaciones,
-            "deuda_forecast": deuda_forecast
+            "deuda_forecast": deuda_forecast,
+            "nomina_prevista": NOMINA_PREVISTA
         }
 
         with open("finance_data.json", "w", encoding="utf-8") as f:

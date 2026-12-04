@@ -181,7 +181,7 @@ function renderKPIs(){
     <div class="card"${actual.ratio !== null && actual.ratio > 35 ? ' style="border:1.5px solid var(--red)"' : ''}>
       <div class="card-title">Ratio de endeudamiento</div>
       <div style="font-size:22px;font-weight:600;color:${colorRatio(actual.ratio)}">${fmtPct(actual.ratio)}</div>
-      <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">${actual.ratio !== null ? `${formatEUR(actual.cuotas)} cuotas / ${formatEUR(actual.nomina)} nómina` : 'Sin nómina disponible'}</div>
+      <div style="font-size:11px;color:var(--text-secondary);margin-top:4px">${actual.ratio !== null ? `${formatEUR(actual.cuotas)} cuotas / ${formatEUR(actual.nomina)} nómina${actual.prevista ? ` (prevista ${window.FINANCE_STATE.nominaPrevista.empresa})` : ''}` : 'Sin nómina disponible'}</div>
       <div style="margin-top:8px;padding-top:8px;border-top:1px solid rgba(0,0,0,0.08);font-size:12px;color:var(--text-secondary)">${previos}</div>
     </div>`;
     })()}
@@ -197,7 +197,21 @@ function renderKPIs(){
 // referencia provisional. Se ignoran entradas con habitual === false (Nota
 // "No habitual" en Movimientos). Misma lógica que _nomina_habitual() del sync.
 // Ver DECISIONS 2026-12-02.
+// Nómina prevista por contrato (finance_data.json → nomina_prevista): desde
+// "desde" y hasta la primera nómina habitual de esa empresa, es la referencia.
+// Misma lógica que _nomina_prevista_activa() del sync. Ver DECISIONS 2026-12-04.
+function nominaPrevistaActiva(mesKey){
+  const p = window.FINANCE_STATE?.nominaPrevista;
+  if(!p || mesKey < p.desde) return null;
+  const hayReal = (window.FINANCE_STATE?.nominas || []).some(n =>
+    n.mes && n.mes >= p.desde && (n.detalle || []).some(x =>
+      x.habitual !== false && (x.empresa || '').toUpperCase().includes(p.clave)));
+  return hayReal ? null : Number(p.monto) || null;
+}
+
 function nominaHabitual(mesKey){
+  const prevista = nominaPrevistaActiva(mesKey);
+  if(prevista) return prevista;
   const noms = [...(window.FINANCE_STATE?.nominas || [])]
     .filter(n => n.mes && n.mes <= mesKey)
     .sort((a, b) => a.mes.localeCompare(b.mes));
@@ -250,7 +264,7 @@ function computeDebtRatio(mesKey){
   });
   const nomina = nominaHabitual(mesKey);
   const ratio = nomina ? cuotas / nomina * 100 : null;
-  return { cuotas, nomina, ratio };
+  return { cuotas, nomina, ratio, prevista: nominaPrevistaActiva(mesKey) !== null };
 }
 
 function renderMonthly(){
