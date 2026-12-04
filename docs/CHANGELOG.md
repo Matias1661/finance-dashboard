@@ -1,3 +1,9 @@
+## 2026-12-04 Curva del ratio: histórico y pronóstico unidos
+
+- `js/charts.js` (`renderDebtRatioChart()`): la serie del pronóstico arranca en el último mes
+  cerrado con su valor histórico (sin punto ni tooltip), así la línea sólida y la punteada quedan
+  unidas. Pedido por Matías.
+
 ## 2026-12-04 Curva del ratio: tope 55 %, eje Y fijo en 60 %
 
 - `js/charts.js`: `TOPE_RATIO_REAL` pasa de 100 a 55 y nuevo `MAX_EJE_RATIO = 60` como máximo del

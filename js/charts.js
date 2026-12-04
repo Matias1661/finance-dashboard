@@ -1282,7 +1282,11 @@ function renderDebtRatioChart(){
   const fc = window.FINANCE_STATE?.deudaForecast || null;
   const fcMap = {};
   (fc?.meses || []).forEach(x => { fcMap[x.mes] = x; });
+  // El pronóstico arranca en el último mes histórico (mismo valor que la
+  // línea sólida, sin punto ni tooltip) para que ambas formen una sola línea.
+  const idxUlt = idxFin - 1;
   const prono = meses.map((k, i) => {
+    if(i === idxUlt) return hist[i];
     if(k < fin) return null;
     if(k === fin) return bancoFin.ratio !== null ? r1(bancoFin.ratio) : null;
     return fcMap[k] ? r1(fcMap[k].ratio) : null;
@@ -1343,7 +1347,7 @@ function renderDebtRatioChart(){
           borderDash: [5, 4],
           pointBackgroundColor: '#fff',
           pointBorderColor: prono.map(colorPunto),
-          pointRadius: prono.map((v, i) => i === idxFin ? 5 : 3),
+          pointRadius: prono.map((v, i) => i === idxUlt ? 0 : i === idxFin ? 5 : 3),
           tension: 0,
           spanGaps: false
         },
@@ -1367,7 +1371,8 @@ function renderDebtRatioChart(){
       plugins: {
         legend: { display: true, position: 'bottom' },
         tooltip: {
-          filter: it => it.raw !== null && it.raw !== undefined,
+          filter: it => it.raw !== null && it.raw !== undefined
+            && !(it.datasetIndex === 1 && it.dataIndex === idxUlt),
           callbacks: {
             label: c => {
               if(c.datasetIndex === 2) return `Curva ideal: ${fmtPct(c.parsed.y)}`;
