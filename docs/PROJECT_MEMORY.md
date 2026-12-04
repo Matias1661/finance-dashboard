@@ -383,6 +383,8 @@ Las categorías listadas en `reimbursableCategories` (state.js) aplican netting:
 
 La función canónica es `netExpenseByCategory(data)` en `charts.js`. No duplicar esta lógica en otros módulos.
 
+El netting es siempre por categoría: un reembolso solo resta hasta el gasto bruto de su propia categoría. El gráfico Ingresos vs gastos suma `netExpenseByCategory()` por mes (DECISIONS 2026-12-04).
+
 Los ingresos de categorías reembolsables **no** se suman a los ingresos totales en KPIs ni en el gráfico mensual.
 
 La tabla de transacciones individuales siempre muestra los movimientos sin modificar — el netting es solo en los agregados.

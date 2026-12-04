@@ -257,21 +257,26 @@ function renderMonthly(){
   const data = getLast12MonthsData();
   const reimbursable = window.FINANCE_STATE?.reimbursableCategories || [];
 
+  // Gasto neto del mes = suma de netExpenseByCategory(): cada reembolso solo resta dentro de su
+  // categoría y hasta su gasto bruto (DECISIONS 2026-12-04). Antes se restaba del total del mes y
+  // un ingreso de Club anulaba gastos de otras categorías.
   const map = {};
+  const rowsByMonth = {};
 
   data.forEach(r => {
     const key = r.fecha.slice(0,7);
-    if(!map[key]) map[key] = {income:0, expense:0, refund:0};
+    if(!map[key]) map[key] = {income:0};
+    (rowsByMonth[key] = rowsByMonth[key] || []).push(r);
 
     const v = Number(r.monto);
     if(v >= 0 && !reimbursable.includes(r.categoria)) map[key].income += v;
-    else if(v >= 0 && reimbursable.includes(r.categoria)) map[key].refund += v;
-    else map[key].expense += v;
   });
+
+  const sumNet = rows => Object.values(netExpenseByCategory(rows)).reduce((a,b) => a+b, 0);
 
   const labels = Object.keys(map).sort();
   const income  = labels.map(k => map[k].income);
-  const expense = labels.map(k => Math.max(0, Math.abs(map[k].expense) - map[k].refund));
+  const expense = labels.map(k => sumNet(rowsByMonth[k]));
 
   // Rombo: promedio de gastos de los 3 meses anteriores hasta el día de la última transacción
   const _lastTx = window.FINANCE_STATE?.lastTxDate ? new Date(window.FINANCE_STATE.lastTxDate + 'T00:00:00') : new Date();
@@ -284,26 +289,18 @@ function renderMonthly(){
   if(currentMonthIdx !== -1){
     const raw = window.FINANCE_STATE?.raw || [];
     const excluded = window.FINANCE_STATE?.excludedCategories || [];
-    const reimbursable = window.FINANCE_STATE?.reimbursableCategories || [];
 
-    // Calcular gasto acumulado hasta el día N para cada uno de los 3 meses previos
+    // Calcular gasto neto acumulado hasta el día N para cada uno de los 3 meses previos
     const prevMonthExpenses = [];
     for(let i = 1; i <= 3; i++){
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const yr = d.getFullYear();
       const mo = String(d.getMonth()+1).padStart(2,'0');
       const monthPrefix = `${yr}-${mo}-`;
-      let gross = 0, refund = 0;
-      raw.forEach(r => {
-        if(excluded.includes(r.categoria)) return;
-        if(!r.fecha || !r.fecha.startsWith(monthPrefix)) return;
-        const day = parseInt(r.fecha.slice(8,10), 10);
-        if(day > currentDay) return;
-        const v = Number(r.monto);
-        if(v < 0) gross += Math.abs(v);
-        else if(reimbursable.includes(r.categoria)) refund += v;
-      });
-      prevMonthExpenses.push(Math.max(0, gross - refund));
+      const rows = raw.filter(r => !excluded.includes(r.categoria)
+        && r.fecha && r.fecha.startsWith(monthPrefix)
+        && parseInt(r.fecha.slice(8,10), 10) <= currentDay);
+      prevMonthExpenses.push(sumNet(rows));
     }
 
     if(prevMonthExpenses.length > 0){
@@ -345,16 +342,11 @@ function renderMonthly(){
     for(let i = 1; i <= 3; i++){
       const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
       const monthPrefix = `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-`;
-      let gross = 0, refund = 0;
-      raw.forEach(r => {
-        if(excluded.includes(r.categoria)) return;
-        if(!r.fecha || !r.fecha.startsWith(monthPrefix)) return;
-        if(parseInt(r.fecha.slice(8,10), 10) <= currentDay) return;
-        const v = Number(r.monto);
-        if(v < 0){ if(!recurringItems.has(r)) gross += Math.abs(v); }
-        else if(reimbursable.includes(r.categoria)) refund += v;
-      });
-      prevRemaining.push(Math.max(0, gross - refund));
+      const rows = raw.filter(r => !excluded.includes(r.categoria)
+        && r.fecha && r.fecha.startsWith(monthPrefix)
+        && parseInt(r.fecha.slice(8,10), 10) > currentDay
+        && !(Number(r.monto) < 0 && recurringItems.has(r)));
+      prevRemaining.push(sumNet(rows));
     }
     const variableRemaining = prevRemaining.reduce((a,b) => a+b, 0) / prevRemaining.length;
 

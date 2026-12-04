@@ -1,3 +1,10 @@
+## 2026-12-04 Gasto neto mensual por categoría en el gráfico Ingresos vs gastos
+
+- `js/charts.js` (`renderMonthly()`): el gasto neto de cada mes, el rombo de ritmo promedio y el
+  rombo de proyección se calculan sumando `netExpenseByCategory()` en vez de restar todos los
+  reembolsos del total. Un ingreso reembolsable ya no puede anular gastos de otras categorías.
+  Pedido por Matías. Ver `DECISIONS.md` 2026-12-04.
+
 ## 2026-12-02 Nómina de referencia: no habituales y paro provisional
 
 - `scripts/sync_finance_data.py` (`build_nominas()`, `_nomina_habitual()`) y `js/charts.js`

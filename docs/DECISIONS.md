@@ -1,3 +1,22 @@
+## [2026-12-04] Gasto neto mensual: reembolsos solo dentro de su categoría
+
+**Contexto:** el gráfico Ingresos vs gastos (`renderMonthly()`) restaba todos los ingresos de
+categorías reembolsables del gasto total del mes. El 01/12/2026 Matías depositó 1.250 € del club
+(INGRESO CAJERO, categoría Club, pendiente de devolver) y diciembre quedó en 0 € de gasto aunque
+había 798,32 € de gastos de otras categorías: un ingreso de Club anulaba gastos de coche, salud o
+supermercado.
+
+**Decisión (confirmada por Matías):**
+- El gasto neto mensual del gráfico es la suma de `netExpenseByCategory()` de los movimientos del
+  mes: cada reembolso resta solo dentro de su categoría y hasta su gasto bruto. Es la misma lógica
+  que el tab Categorías y la función canónica según PROJECT_MEMORY.
+- Se aplica también a los dos rombos del gráfico (ritmo promedio al día N y proyección de fin de
+  mes) y, por arrastre, a la línea de promedio de 12 meses.
+- El ingreso de una categoría reembolsable sigue sin contar como ingreso.
+- Fuera de alcance: el KPI de neto de 12 meses (`renderKPIs()`) mantiene el netting sobre el total.
+- Efecto con los datos del 04/12/2026: diciembre 2026 pasa de 0 € a 798,32 €; diciembre 2025
+  (mes parcial de la ventana de 12 meses) de 1.971,42 € a 2.054,36 €; el resto sin cambios.
+
 ## [2026-12-02] Nómina de referencia del ratio: ingresos no habituales y paro provisional
 
 **Contexto:** tras el fin del contrato con Luza (30/10/2026), en noviembre el único ingreso fue el
